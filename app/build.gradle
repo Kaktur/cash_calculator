@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+}
+
+def runNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+
+android {
+    namespace 'pl.kaktur.cashcalculator'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'pl.kaktur.cashcalculator'
+        minSdk 26
+        targetSdk 35
+        versionCode runNumber
+        versionName "1.0.${runNumber}"
+    }
+
+    // One fixed key, so each new APK installs over the old one and keeps your data.
+    // It is stored in this repo, so it is only good for installing the app yourself (not for Google Play).
+    signingConfigs {
+        shared {
+            storeFile file('cashcalc.keystore')
+            storePassword 'android'
+            keyAlias 'cashcalc'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.shared
+        }
+        debug {
+            signingConfig signingConfigs.shared
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}

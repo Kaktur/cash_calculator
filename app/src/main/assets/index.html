@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Cash register PLN</title>
+<meta name="claude:search" content="A one-screen cash register calculator for Polish złoty, made for phones. Type prices on a big keypad, apply percentage discounts, tap pictures of banknotes and coins to count the customer's cash, and see the change as notes and coins to hand back. A simple cash-only POS or till on a dark navy screen.">
+<style>
+@font-face{font-family:'Red Hat Display';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/red-hat-display-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Red Hat Display';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/red-hat-display-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Red Hat Display';font-weight:800;font-style:normal;font-display:swap;src:url(fonts/red-hat-display-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Red Hat Display';font-weight:800;font-style:normal;font-display:swap;src:url(fonts/red-hat-display-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Red Hat Text';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/red-hat-text-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Red Hat Text';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/red-hat-text-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Red Hat Text';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/red-hat-text-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Red Hat Text';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/red-hat-text-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<style>
+:root{color-scheme:light;--bg:#ffffff;--panel:#f2f4f3;--line:#dfe3e1;--ink:#111413;--mute:#5d6662;--acc:#16a34a;--teal:#15803d;--red:#dc2626;--sel:#dcfce7;--field:#fff;--ph:#b6bdb9;--fbg:#e3f5e9;--fink:#15803d}
+:root[data-t=dark]{color-scheme:dark;--bg:#0e1110;--panel:#1a1f1d;--line:#2c3431;--ink:#eef2f0;--mute:#9aa5a0;--acc:#22c55e;--teal:#4ade80;--red:#f87171;--sel:#163d27;--field:#121615;--ph:#4b5550;--fbg:#173322;--fink:#4ade80}
+:root[data-t=dark] .go,:root[data-t=dark] .kp .ok{color:#06140b}
+:root[data-t=dark] .note{background:linear-gradient(#0000008c,#0000008c),var(--c);border-color:#ffffff14;box-shadow:inset 0 0 0 4px #ffffff0d;color:#e9ece9}
+:root[data-t=dark] .coin{background:radial-gradient(circle at 35% 30%,#ffffff26,transparent 55%),linear-gradient(#0000009e,#0000009e),var(--c);border-color:color-mix(in srgb,var(--r,var(--c)) 45%,#000);color:#e9ece9;box-shadow:0 1px 3px #0008}
+:root.nosmall [data-d="5"],:root.nosmall [data-d="2"],:root.nosmall [data-d="1"]{display:none}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:var(--bg);color:var(--ink);font:16px/1.3 "Red Hat Text",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+.n{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;border:0;border-radius:12px;cursor:pointer;background:var(--panel);touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+button:active{filter:brightness(.92)}
+.app{height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:8px;padding:8px 10px max(10px,env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 40px;gap:6px;flex:none}
+.top .gear{padding:0;display:flex;align-items:center;justify-content:center;color:var(--mute)}
+.top .gear svg{width:22px;height:22px}
+.top button{text-align:left;padding:6px 10px 7px;border:2px solid transparent;background:var(--panel)}
+.top button[aria-current=true]{border-color:var(--acc)}
+.top small{display:block;font-size:13px;color:var(--mute);font-weight:700}
+.top .n{font-size:clamp(19px,6.2vw,28px);white-space:nowrap}
+#vTotal{color:var(--ink)}.pos{color:var(--teal)}.neg{color:var(--red)}
+.scr{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0}
+.scr[hidden]{display:none}
+.go{flex:none;min-height:54px;font-size:19px;font-weight:800;background:var(--acc);color:#fff}
+.go:disabled{opacity:.4}
+</style>
+<div class="app">
+<nav class="top">
+  <button id="h0" data-s="0"><small>To pay</small><span class="n" id="vTotal">0,00</span></button>
+  <button id="h1" data-s="1"><small>Received</small><span class="n" id="vPaid">0,00</span></button>
+  <button id="h2" data-s="2"><small id="lCh">Change</small><span class="n" id="vCh">0,00</span></button>
+  <button class="gear" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</nav>
+
+<style>
+.list{flex:1;min-height:0;overflow-y:auto;background:var(--panel);border-radius:14px;padding:4px 10px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto 36px;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px solid var(--line);border-radius:8px;cursor:pointer}
+.it.sel{background:var(--sel)}
+.it b{font-size:18px;white-space:nowrap}
+.it span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it em{font-style:normal;color:var(--red);font-weight:700;font-size:14px;margin-left:6px}
+.it button{background:transparent;color:var(--mute);font-size:22px;min-height:36px;padding:0}
+.it.all{border-bottom:0;color:var(--mute)}
+.it.all b{color:var(--ink)}
+.empty{color:var(--mute);text-align:center;padding:18px 8px;font-size:15px}
+.disp{flex:none;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--field);border:2px solid var(--line);border-radius:12px;padding:6px 12px;min-height:48px}
+.disp small{color:var(--mute);font-size:13px;font-weight:700}
+.disp .n{font-size:26px;white-space:nowrap;overflow:hidden}
+.disp .ph{color:var(--ph)}
+.kp{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(42px,7.4dvh,62px);gap:6px}
+.kp button{font-size:24px;font-family:"Red Hat Display";font-weight:800}
+.kp .f{background:var(--fbg);color:var(--fink);font-size:20px}
+.kp .ok{background:var(--acc);color:#fff;font-size:20px}
+</style>
+<section class="scr" id="s0">
+  <div class="list" id="list"></div>
+  <div class="disp"><small id="dHint">Price</small><span class="n" id="dBuf"></span></div>
+  <div class="kp" id="kp0"></div>
+  <button class="go" data-go="1">Take cash →</button>
+</section>
+
+<style>
+.board{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1.5fr) minmax(0,1fr);gap:8px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.coins{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:center;justify-items:center}
+.note{position:relative;border-radius:8px;font-family:"Red Hat Display";font-weight:800;font-size:clamp(20px,6vw,30px);color:#fff;text-shadow:0 1px 2px #0008;border:2px solid #ffffff30;background:var(--c);box-shadow:inset 0 0 0 4px #ffffff18;display:flex;align-items:center;justify-content:center;gap:4px}
+.note::after{content:"zł";font-size:.5em;opacity:.85}
+.coin{position:relative;aspect-ratio:1;height:min(100%,62px);width:auto;border-radius:50%;font-family:"Red Hat Display";font-weight:800;font-size:15px;color:#1c1c1c;box-shadow:0 1px 3px #0003;background:radial-gradient(circle at 35% 30%,#fff8,transparent 55%),var(--c);border:3px solid var(--r,var(--c));padding:0;line-height:1}
+.coin small{display:block;font-size:10px}
+.b{position:absolute;top:-6px;right:-6px;min-width:26px;height:26px;padding:0 6px;border-radius:13px;background:var(--ink);color:var(--bg);font:800 15px/26px "Red Hat Display";text-shadow:none;display:none}
+.on .b{display:block}.on.note,.on.coin{outline:3px solid var(--ink);outline-offset:1px}
+.take .b{background:var(--red);color:#fff}
+.bar{flex:none;display:flex;gap:6px}
+.bar button{flex:1;min-height:44px;font-size:15px;font-weight:700;padding:0 6px}
+.bar button.act{background:var(--red);color:#fff}
+.info{flex:none;font-size:15px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:20px}
+.info b{color:var(--ink)}
+#kp1{grid-auto-rows:clamp(36px,5.6dvh,50px)}
+#bPaid{grid-template-rows:minmax(0,1.1fr) minmax(0,1fr)}
+#bPaid .notes,#bPaid .coins{overflow:visible}
+</style>
+<section class="scr" id="s1" hidden>
+  <div class="board" id="bPaid"></div>
+  <div class="info" id="iPaid"></div>
+  <div class="bar"><button id="exact">Exact</button><button class="tk" data-b="paid">− Take back</button><button class="cl" data-b="paid">Clear</button></div>
+  <div class="disp"><small>Type amount or 100×4</small><span class="n" id="dBuf1"></span></div>
+  <div class="kp" id="kp1"></div>
+  <button class="go" data-go="2" id="go2">Give change →</button>
+</section>
+
+<style>
+.give{flex:none;text-align:center;background:var(--panel);border-radius:14px;padding:8px}
+.give small{color:var(--mute);font-weight:700}
+.give .n{font-size:clamp(36px,12vw,56px);color:var(--teal);line-height:1.05}
+.st{flex:none;text-align:center;font-weight:800;font-size:17px;min-height:22px}
+</style>
+<section class="scr" id="s2" hidden>
+  <div class="give"><small id="gL">Give back</small><div class="n" id="gV">0,00 zł</div></div>
+  <div class="board" id="bOut"></div>
+  <div class="st" id="st"></div>
+  <div class="bar"><button id="sug">Suggest again</button><button class="tk" data-b="out">− Take back</button><button class="cl" data-b="out">Clear</button></div>
+  <button class="go" id="done">New sale ✓</button>
+</section>
+</div>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:20;background:#0009;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.card{width:100%;max-width:560px;background:var(--bg);border-radius:20px 20px 0 0;padding:16px 16px max(18px,env(safe-area-inset-bottom));display:grid;gap:10px;box-shadow:0 -10px 30px #0006}
+.card h2{margin:0 0 4px;font:800 24px/1.1 "Red Hat Display",system-ui,sans-serif;display:flex;justify-content:space-between;align-items:center}
+.card h2 button{width:44px;height:44px;font-size:24px;padding:0}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--panel);border-radius:14px;padding:12px 14px;min-height:56px;width:100%;text-align:left;font-weight:700}
+.opt small{display:block;color:var(--mute);font-weight:500;font-size:13px}
+.sw{flex:none;width:50px;height:30px;border-radius:15px;background:var(--line);position:relative;transition:background .15s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005;transition:transform .15s}
+[aria-checked=true] .sw{background:var(--acc)}[aria-checked=true] .sw::after{transform:translateX(20px)}
+.day{background:var(--panel);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.day .n{font-size:26px}
+.day button{background:var(--bg);border:1px solid var(--line);font-size:14px;font-weight:700;padding:0 12px}
+.day button.arm{background:var(--red);color:#fff;border-color:var(--red)}
+</style>
+<div class="sheet" id="sheet" hidden>
+  <div class="card" role="dialog" aria-label="Settings">
+    <h2>Settings <button id="close" aria-label="Close">×</button></h2>
+    <div class="day"><div><small style="color:var(--mute);font-weight:700">Today</small><div class="n" id="dayV">0,00 zł</div><small style="color:var(--mute)" id="dayN">0 sales</small></div><button id="dayR">Reset</button></div>
+    <button class="opt" role="switch" id="oDark"><span>Dark theme</span><span class="sw"></span></button>
+    <button class="opt" role="switch" id="oSmall"><span>Hide 1, 2, 5 gr coins<small>Change is rounded up to the next 10 gr</small></span><span class="sw"></span></button>
+    <button class="opt" role="switch" id="oVib"><span>Vibrate on tap<small>Works on Android phones</small></span><span class="sw"></span></button>
+  </div>
+</div>
+<script>
+{
+const D=[50000,20000,10000,5000,2000,1000,500,200,100,50,20,10,5,2,1];
+const NC={50000:'#8b6b4c',20000:'#c19a2e',10000:'#5d8a47',5000:'#3d6db5',2000:'#7d55a6',1000:'#a65e3f'};
+const CC={500:['#cfd3d8','#d9b440'],200:['#d9b440','#cfd3d8'],100:['#cfd3d8'],50:['#cfd3d8'],20:['#cfd3d8'],10:['#cfd3d8'],5:['#c27a45'],2:['#c27a45'],1:['#c27a45']};
+const $=i=>document.getElementById(i);
+const nf=new Intl.NumberFormat('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fm=g=>nf.format(g/100),zl=g=>fm(g)+' zł';
+const lab=d=>d>=100?d/100+' zł':d+' gr';
+const toG=s=>{const v=parseFloat(String(s).replace(',','.'));return isFinite(v)?Math.round(v*100):NaN};
+
+let SET={dark:true,small:false,vib:false,log:[]};
+try{Object.assign(SET,JSON.parse(localStorage.getItem('kasa-set')||'{}'))}catch(e){}
+const saveSet=()=>{try{localStorage.setItem('kasa-set',JSON.stringify(SET))}catch(e){}};
+const AD=()=>SET.small?D.filter(d=>d>=10):D;
+let S={items:[],sel:-1,cartD:0,buf:'',buf1:'',paid:{c:{},loose:0},out:{c:{}},outT:false,step:0,take:{paid:false,out:false}};
+
+const sum=p=>D.reduce((s,d)=>s+d*(p.c[d]||0),0)+(p.loose||0);
+const greedy=g=>{const c={};for(const d of AD()){const n=Math.floor(g/d);if(n){c[d]=n;g-=n*d}}return c};
+const brk=p=>D.filter(d=>p.c[d]>0).map(d=>`<b>${lab(d)}</b>×${p.c[d]}`).concat(p.loose>0?[`<b>${zl(p.loose)}</b>`]:[]).join(' · ');
+function T(){
+  let after=0;for(const it of S.items)after+=Math.round(it.p*it.q*(1-it.d/100));
+  const cd=Math.round(after*S.cartD/100);return{after,cd,total:after-cd};
+}
+
+/* keypads */
+const K0=['7','8','9','⌫','4','5','6','×','1','2','3','%',',','0','C','Add'];
+const K1=['7','8','9','⌫','4','5','6','×','1','2','3','C',',','0','00','OK'];
+function kp(el,keys){el.innerHTML=keys.map(k=>`<button data-k="${k}" class="${/[⌫×%C]/.test(k)?'f':''}${/Add|OK/.test(k)?' ok':''}">${k}</button>`).join('')}
+kp($('kp0'),K0);kp($('kp1'),K1);
+
+function typeKey(b,k){
+  let v=S[b];
+  if(k==='⌫')v=v.slice(0,-1);
+  else if(k==='C')v='';
+  else if(k==='×'){if(v&&!v.includes('×'))v+='×'}
+  else if(k===','){const part=v.split('×').pop();if(!part.includes(',')&&!v.includes('×'))v+=(part?'':'0')+','}
+  else if(/\d/.test(k)){const part=v.split('×');const last=part[part.length-1];
+    if(part.length===1&&/,\d\d$/.test(last))return;if(v.replace(/\D/g,'').length>=9)return;v+=k}
+  S[b]=v;
+}
+$('kp0').addEventListener('click',e=>{
+  const k=e.target.closest('[data-k]')?.dataset.k;if(!k)return;
+  if(k==='Add'){
+    const [a,q]=S.buf.split('×');const p=toG(a);
+    if(p>0){S.items.push({p,q:Math.max(1,parseInt(q)||1),d:0});S.sel=S.items.length-1;S.buf='';S.outT=false}
+  }else if(k==='%'){
+    const v=parseFloat(S.buf.replace(',','.'));const d=isFinite(v)?Math.min(100,v):0;
+    if(S.sel==='all')S.cartD=d;else if(S.items[S.sel])S.items[S.sel].d=d;
+    S.buf='';S.outT=false;
+  }else typeKey('buf',k);
+  render();
+});
+$('kp1').addEventListener('click',e=>{
+  const k=e.target.closest('[data-k]')?.dataset.k;if(!k)return;
+  if(k==='OK'){
+    const [a,b]=S.buf1.split('×');let x=toG(a);
+    if(b!==undefined&&b!==''){let n=parseInt(b),d=x;
+      if(!D.includes(d)&&D.includes(toG(b))&&Number.isInteger(+a.replace(',','.'))){d=toG(b);n=parseInt(a)}
+      if(D.includes(d)&&n>0)S.paid.c[d]=(S.paid.c[d]||0)+n;}
+    else if(x>0){if(D.includes(x))S.paid.c[x]=(S.paid.c[x]||0)+1;else S.paid.loose=(S.paid.loose||0)+x}
+    S.buf1='';S.outT=false;
+  }else typeKey('buf1',k);
+  render();
+});
+
+/* item list */
+$('list').addEventListener('click',e=>{
+  const del=e.target.closest('[data-del]');
+  if(del){const i=+del.dataset.del;S.items.splice(i,1);S.sel=S.items.length?Math.min(S.sel===i?S.items.length-1:S.sel,S.items.length-1):-1;S.outT=false;render();return}
+  const r=e.target.closest('[data-i]');if(r){S.sel=r.dataset.i==='all'?'all':+r.dataset.i;render()}
+});
+
+/* money boards */
+function board(el,key){
+  el.innerHTML=`<div class="notes">${D.filter(d=>d>=1000).map(d=>`<button class="note" data-d="${d}" style="--c:${NC[d]}" aria-label="${lab(d)}">${d/100}<span class="b"></span></button>`).join('')}</div>
+  <div class="coins">${D.filter(d=>d<1000).map(d=>`<button class="coin" data-d="${d}" style="--c:${CC[d][0]};--r:${CC[d][1]||CC[d][0]}" aria-label="${lab(d)}">${d>=100?d/100:d}<small>${d>=100?'zł':'gr'}</small><span class="b"></span></button>`).join('')}</div>`;
+  el.addEventListener('click',e=>{
+    const b=e.target.closest('[data-d]');if(!b)return;
+    const d=+b.dataset.d,p=S[key];
+    p.c[d]=Math.max(0,(p.c[d]||0)+(S.take[key]?-1:1));
+    if(key==='out')S.outT=true;else S.outT=false;
+    render();
+  });
+}
+board($('bPaid'),'paid');board($('bOut'),'out');
+function mark(el,p,take){el.classList.toggle('take',take);for(const b of el.querySelectorAll('[data-d]')){const n=p.c[b.dataset.d]||0;b.classList.toggle('on',n>0);b.querySelector('.b').textContent='×'+n}}
+
+document.querySelectorAll('.tk').forEach(b=>b.addEventListener('click',()=>{S.take[b.dataset.b]=!S.take[b.dataset.b];render()}));
+document.querySelectorAll('.cl').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.b;S[k]={c:{},loose:0};S.take[k]=false;if(k==='out')S.outT=true;else S.outT=false;render()}));
+$('exact').addEventListener('click',()=>{S.paid={c:greedy(T().total),loose:0};S.take.paid=false;S.outT=false;render()});
+$('sug').addEventListener('click',()=>{S.outT=false;S.take.out=false;render()});
+$('done').addEventListener('click',()=>{SET.log=(SET.log||[]).concat({day:new Date().toLocaleDateString('sv'),total:T().total}).slice(-2000);saveSet();S.items=[];S.sel=-1;S.cartD=0;S.buf='';S.buf1='';S.paid={c:{},loose:0};S.out={c:{}};S.outT=false;S.take={paid:false,out:false};S.step=0;render()});
+document.querySelectorAll('[data-s],[data-go]').forEach(b=>b.addEventListener('click',()=>{S.step=+(b.dataset.s??b.dataset.go);render()}));
+
+function render(){
+  const t=T(),paid=sum(S.paid),ch=paid-t.total;
+  /* header */
+  $('vTotal').textContent=fm(t.total);$('vPaid').textContent=fm(paid);
+  $('vCh').textContent=fm(Math.abs(ch));$('vCh').className='n '+(ch<0?'neg':'pos');$('lCh').textContent=ch<0?'Missing':'Change';
+  for(let i=0;i<3;i++){$('s'+i).hidden=S.step!==i;$('h'+i).setAttribute('aria-current',S.step===i)}
+  /* list */
+  const L=$('list');
+  L.innerHTML=S.items.length?S.items.map((it,i)=>{const net=Math.round(it.p*it.q*(1-it.d/100));
+    return `<div class="it${S.sel===i?' sel':''}" data-i="${i}"><span>${it.q>1?it.q+' × ':''}${fm(it.p)}${it.d?`<em>−${String(it.d).replace('.',',')}%</em>`:''}</span><b class="n">${fm(net)}</b><button data-del="${i}" aria-label="Remove">×</button></div>`}).join('')+
+    `<div class="it all${S.sel==='all'?' sel':''}" data-i="all"><span>Whole sale${S.cartD?`<em>−${String(S.cartD).replace('.',',')}%</em>`:' discount'}</span><b class="n">${S.cartD?'−'+fm(t.cd):''}</b><span></span></div>`
+    :'<div class="empty">Type a price on the keypad and tap <b>Add</b>.<br>Tap an item, type a number and tap <b>%</b> to discount it.</div>';
+  const sr=L.querySelector('.sel');if(sr&&S.sel!=='all')sr.scrollIntoView({block:'nearest'});
+  const pct=S.buf&&!S.buf.includes('×');
+  $('dHint').textContent=S.buf.includes('×')?'Price × qty':'Price · or % for '+(S.sel==='all'?'whole sale':S.items[S.sel]?'selected item':'item');
+  $('dBuf').innerHTML=S.buf?S.buf:'<span class="ph">0,00</span>';
+  /* paid */
+  mark($('bPaid'),S.paid,S.take.paid);
+  $('iPaid').innerHTML=paid?brk(S.paid):'Tap the notes and coins the customer gives you';
+  $('dBuf1').innerHTML=S.buf1||'<span class="ph">0</span>';
+  /* change */
+  const chR=SET.small&&ch>0?Math.ceil(ch/10)*10:ch;
+  if(!S.outT)S.out={c:chR>0?greedy(chR):{}};
+  const out=sum(S.out),diff=chR-out;
+  mark($('bOut'),S.out,S.take.out);
+  $('gL').textContent=ch<0?'Customer still owes':'Give back';
+  $('gV').textContent=zl(Math.abs(chR));$('gL').textContent=ch<0?'Customer still owes':chR!==ch?'Give back (rounded up from '+fm(ch)+')':'Give back';$('gV').style.color=ch<0?'var(--red)':'';
+  $('st').innerHTML=ch<0?'':ch===0?'<span class="pos">Exact, no change</span>':diff===0?`<span class="pos">✓ ${brk(S.out).replace(/<\/?b>/g,'')}</span>`:diff>0?`<span class="neg">Still to give ${zl(diff)}</span>`:`<span class="neg">Too much by ${zl(-diff)}</span>`;
+  document.querySelectorAll('.tk').forEach(b=>{b.classList.toggle('act',S.take[b.dataset.b]);b.textContent=S.take[b.dataset.b]?'Taking back…':'− Take back'});
+  $('done').disabled=!(t.total>0&&ch>=0);
+  try{localStorage.setItem('kasa-pln2',JSON.stringify(S))}catch(e){}
+}
+
+
+let arm=false;
+function applySet(){
+  document.documentElement.dataset.t=SET.dark?'dark':'light';try{window.AndroidApp&&AndroidApp.setDark(!!SET.dark)}catch(_){}
+  document.documentElement.classList.toggle('nosmall',SET.small);
+  $('oDark').setAttribute('aria-checked',SET.dark);$('oSmall').setAttribute('aria-checked',SET.small);$('oVib').setAttribute('aria-checked',SET.vib);
+  const today=new Date().toLocaleDateString('sv'),L=(SET.log||[]).filter(x=>x.day===today);
+  $('dayV').textContent=zl(L.reduce((s,x)=>s+x.total,0));$('dayN').textContent=L.length+(L.length===1?' sale':' sales');
+  $('dayR').textContent=arm?'Tap again':'Reset';$('dayR').classList.toggle('arm',arm);
+}
+$('gear').addEventListener('click',()=>{applySet();$('sheet').hidden=false});
+$('close').addEventListener('click',()=>{$('sheet').hidden=true});
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('sheet').hidden=true});
+for(const [id,k] of [['oDark','dark'],['oSmall','small'],['oVib','vib']])$(id).addEventListener('click',()=>{SET[k]=!SET[k];saveSet();applySet();if(k==='small'){for(const b of['paid','out'])for(const d of[5,2,1])delete S[b].c[d];S.outT=false;render()}});
+$('dayR').addEventListener('click',()=>{
+  if(!arm){arm=true;applySet();setTimeout(()=>{arm=false;applySet()},3000);return}
+  const today=new Date().toLocaleDateString('sv');SET.log=(SET.log||[]).filter(x=>x.day!==today);arm=false;saveSet();applySet();
+});
+document.addEventListener('click',e=>{if(SET.vib&&e.target.closest('button')){try{window.AndroidApp?AndroidApp.vibrate(12):navigator.vibrate&&navigator.vibrate(12)}catch(_){}}},true);
+applySet();
+function start(d){
+  let st=d&&d.items?d:null;
+  if(!st){try{st=JSON.parse(localStorage.getItem('kasa-pln2')||'null')}catch(e){}}
+  if(st&&Array.isArray(st.items))S=Object.assign(S,st);
+  render();
+}
+window.claude?.hot?.snapshot(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
