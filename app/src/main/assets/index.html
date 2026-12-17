@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
@@ -50,10 +50,10 @@ button:active{filter:brightness(.92)}
 </style>
 <div class="app">
 <nav class="top">
-  <button id="h0" data-s="0"><small>To pay</small><span class="n" id="vTotal">0,00</span></button>
-  <button id="h1" data-s="1"><small>Received</small><span class="n" id="vPaid">0,00</span></button>
+  <button id="h0" data-s="0"><small data-tx="pay">To pay</small><span class="n" id="vTotal">0,00</span></button>
+  <button id="h1" data-s="1"><small data-tx="rec">Received</small><span class="n" id="vPaid">0,00</span></button>
   <button id="h2" data-s="2"><small id="lCh">Change</small><span class="n" id="vCh">0,00</span></button>
-  <button class="gear" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <button class="gear" id="gear" data-ia="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </nav>
 
 <style>
@@ -80,7 +80,7 @@ button:active{filter:brightness(.92)}
   <div class="list" id="list"></div>
   <div class="disp"><small id="dHint">Price</small><span class="n" id="dBuf"></span></div>
   <div class="kp" id="kp0"></div>
-  <button class="go" data-go="1">Take cash →</button>
+  <button class="go" data-go="1" data-tx="takeCash">Take cash →</button>
 </section>
 
 <style>
@@ -106,10 +106,10 @@ button:active{filter:brightness(.92)}
 <section class="scr" id="s1" hidden>
   <div class="board" id="bPaid"></div>
   <div class="info" id="iPaid"></div>
-  <div class="bar"><button id="exact">Exact</button><button class="tk" data-b="paid">− Take back</button><button class="cl" data-b="paid">Clear</button></div>
-  <div class="disp"><small>Type amount or 100×4</small><span class="n" id="dBuf1"></span></div>
+  <div class="bar"><button id="exact" data-tx="exact">Exact</button><button class="tk" data-b="paid">− Take back</button><button class="cl" data-b="paid" data-tx="clear">Clear</button></div>
+  <div class="disp"><small data-tx="typeAmt">Type amount or 100×4</small><span class="n" id="dBuf1"></span></div>
   <div class="kp" id="kp1"></div>
-  <button class="go" data-go="2" id="go2">Give change →</button>
+  <button class="go" data-go="2" id="go2" data-tx="giveChange">Give change →</button>
 </section>
 
 <style>
@@ -122,8 +122,8 @@ button:active{filter:brightness(.92)}
   <div class="give"><small id="gL">Give back</small><div class="n" id="gV">0,00 zł</div></div>
   <div class="board" id="bOut"></div>
   <div class="st" id="st"></div>
-  <div class="bar"><button id="sug">Suggest again</button><button class="tk" data-b="out">− Take back</button><button class="cl" data-b="out">Clear</button></div>
-  <button class="go" id="done">New sale ✓</button>
+  <div class="bar"><button id="sug" data-tx="suggest">Suggest again</button><button class="tk" data-b="out">− Take back</button><button class="cl" data-b="out" data-tx="clear">Clear</button></div>
+  <button class="go" id="done" data-tx="newSale">New sale ✓</button>
 </section>
 </div>
 
@@ -141,15 +141,19 @@ button:active{filter:brightness(.92)}
 .day{background:var(--panel);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .day .n{font-size:26px}
 .day button{background:var(--bg);border:1px solid var(--line);font-size:14px;font-weight:700;padding:0 12px}
+.seg{flex:none;display:flex;gap:4px;background:var(--line);padding:3px;border-radius:12px}
+.seg button{min-height:38px;padding:0 16px;font-weight:800;background:transparent;border-radius:9px}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}:root[data-t=dark] .seg button[aria-pressed=true]{color:#06140b}
 .day button.arm{background:var(--red);color:#fff;border-color:var(--red)}
 </style>
 <div class="sheet" id="sheet" hidden>
-  <div class="card" role="dialog" aria-label="Settings">
-    <h2>Settings <button id="close" aria-label="Close">×</button></h2>
-    <div class="day"><div><small style="color:var(--mute);font-weight:700">Today</small><div class="n" id="dayV">0,00 zł</div><small style="color:var(--mute)" id="dayN">0 sales</small></div><button id="dayR">Reset</button></div>
-    <button class="opt" role="switch" id="oDark"><span>Dark theme</span><span class="sw"></span></button>
-    <button class="opt" role="switch" id="oSmall"><span>Hide 1, 2, 5 gr coins<small>Change is rounded up to the next 10 gr</small></span><span class="sw"></span></button>
-    <button class="opt" role="switch" id="oVib"><span>Vibrate on tap<small>Works on Android phones</small></span><span class="sw"></span></button>
+  <div class="card" role="dialog" data-ia="settings" aria-label="Settings">
+    <h2><span data-tx="settings">Settings</span> <button id="close" data-ia="close" aria-label="Close">×</button></h2>
+    <div class="day"><div><small style="color:var(--mute);font-weight:700" data-tx="today">Today</small><div class="n" id="dayV">0,00 zł</div><small style="color:var(--mute)" id="dayN">0 sales</small></div><button id="dayR">Reset</button></div>
+    <button class="opt" role="switch" id="oDark"><span data-tx="dark">Dark theme</span><span class="sw"></span></button>
+    <button class="opt" role="switch" id="oSmall"><span><span data-tx="small">Hide 1, 2, 5 gr coins</span><small data-tx="smallNote">Change is rounded up to the next 10 gr</small></span><span class="sw"></span></button>
+    <button class="opt" role="switch" id="oVib"><span><span data-tx="vib">Vibrate on tap</span><small data-tx="vibNote">Works on Android phones</small></span><span class="sw"></span></button>
+    <div class="opt"><span data-tx="lang">Language</span><span class="seg"><button id="lPl" data-l="pl">PL</button><button id="lEn" data-l="en">EN</button></span></div>
   </div>
 </div>
 <script>
@@ -163,8 +167,20 @@ const fm=g=>nf.format(g/100),zl=g=>fm(g)+' zł';
 const lab=d=>d>=100?d/100+' zł':d+' gr';
 const toG=s=>{const v=parseFloat(String(s).replace(',','.'));return isFinite(v)?Math.round(v*100):NaN};
 
-let SET={dark:true,small:false,vib:false,log:[]};
+const TX={
+en:{pay:'To pay',rec:'Received',change:'Change',missing:'Missing',settings:'Settings',close:'Close',remove:'Remove',takeCash:'Take cash →',exact:'Exact',clear:'Clear',takeBack:'− Take back',takingBack:'Taking back…',typeAmt:'Type amount or 100×4',giveChange:'Give change →',suggest:'Suggest again',newSale:'New sale ✓',today:'Today',reset:'Reset',tapAgain:'Tap again',dark:'Dark theme',small:'Hide 1, 2, 5 gr coins',smallNote:'Change is rounded up to the next 10 gr',vib:'Vibrate on tap',vibNote:'Works on Android phones',lang:'Language',add:'Add',
+ price:'Price',priceQty:'Price × qty',pctItem:'Price · or % for item',pctSel:'Price · or % for selected item',pctAll:'Price · or % for whole sale',
+ empty:'Type a price on the keypad and tap <b>Add</b>.<br>Tap an item, type a number and tap <b>%</b> to discount it.',whole:'Whole sale',wholeNo:'Whole sale discount',
+ paidHint:'Tap the notes and coins the customer gives you',giveBack:'Give back',owes:'Customer still owes',rounded:'Give back (rounded up from {0})',exactNo:'Exact, no change',still:'Still to give {0}',tooMuch:'Too much by {0}',
+ sales:n=>n+(n===1?' sale':' sales')},
+pl:{pay:'Do zapłaty',rec:'Otrzymano',change:'Reszta',missing:'Brakuje',settings:'Ustawienia',close:'Zamknij',remove:'Usuń',takeCash:'Przyjmij gotówkę →',exact:'Odliczone',clear:'Wyczyść',takeBack:'− Cofnij',takingBack:'Cofanie…',typeAmt:'Wpisz kwotę lub 100×4',giveChange:'Wydaj resztę →',suggest:'Zaproponuj',newSale:'Nowa sprzedaż ✓',today:'Dziś',reset:'Wyzeruj',tapAgain:'Dotknij ponownie',dark:'Ciemny motyw',small:'Ukryj monety 1, 2, 5 gr',smallNote:'Reszta zaokrąglana w górę do 10 gr',vib:'Wibracja przy dotyku',vibNote:'Na telefonach z Androidem',lang:'Język',add:'Dodaj',
+ price:'Cena',priceQty:'Cena × ilość',pctItem:'Cena · lub % dla pozycji',pctSel:'Cena · lub % dla pozycji',pctAll:'Cena · lub % dla całości',
+ empty:'Wpisz cenę na klawiaturze i dotknij <b>Dodaj</b>.<br>Dotknij pozycji, wpisz liczbę i dotknij <b>%</b>, aby dać rabat.',whole:'Całość',wholeNo:'Rabat na całość',
+ paidHint:'Dotknij banknotów i monet od klienta',giveBack:'Do wydania',owes:'Klient musi dopłacić',rounded:'Do wydania (zaokr. w górę z {0})',exactNo:'Odliczona kwota, bez reszty',still:'Jeszcze do wydania {0}',tooMuch:'Za dużo o {0}',
+ sales:n=>n+' '+(n===1?'sprzedaż':(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?'sprzedaże':'sprzedaży')}};
+let SET={dark:true,small:false,vib:false,log:[],lang:(navigator.language||'').toLowerCase().startsWith('pl')?'pl':'en'};
 try{Object.assign(SET,JSON.parse(localStorage.getItem('kasa-set')||'{}'))}catch(e){}
+const tr=(k,a)=>{const v=(TX[SET.lang]||TX.en)[k];return typeof v==='function'?v(a):String(v).replace('{0}',a??'')};
 const saveSet=()=>{try{localStorage.setItem('kasa-set',JSON.stringify(SET))}catch(e){}};
 const AD=()=>SET.small?D.filter(d=>d>=10):D;
 let S={items:[],sel:-1,cartD:0,buf:'',buf1:'',paid:{c:{},loose:0},out:{c:{}},outT:false,step:0,take:{paid:false,out:false}};
@@ -180,7 +196,7 @@ function T(){
 /* keypads */
 const K0=['7','8','9','⌫','4','5','6','×','1','2','3','%',',','0','C','Add'];
 const K1=['7','8','9','⌫','4','5','6','×','1','2','3','C',',','0','00','OK'];
-function kp(el,keys){el.innerHTML=keys.map(k=>`<button data-k="${k}" class="${/[⌫×%C]/.test(k)?'f':''}${/Add|OK/.test(k)?' ok':''}">${k}</button>`).join('')}
+function kp(el,keys){el.innerHTML=keys.map(k=>`<button data-k="${k}" class="${/[⌫×%C]/.test(k)?'f':''}${/Add|OK/.test(k)?' ok':''}">${k==='Add'?tr('add'):k}</button>`).join('')}
 kp($('kp0'),K0);kp($('kp1'),K1);
 
 function typeKey(b,k){
@@ -251,31 +267,30 @@ function render(){
   const t=T(),paid=sum(S.paid),ch=paid-t.total;
   /* header */
   $('vTotal').textContent=fm(t.total);$('vPaid').textContent=fm(paid);
-  $('vCh').textContent=fm(Math.abs(ch));$('vCh').className='n '+(ch<0?'neg':'pos');$('lCh').textContent=ch<0?'Missing':'Change';
+  $('vCh').textContent=fm(Math.abs(ch));$('vCh').className='n '+(ch<0?'neg':'pos');$('lCh').textContent=tr(ch<0?'missing':'change');
   for(let i=0;i<3;i++){$('s'+i).hidden=S.step!==i;$('h'+i).setAttribute('aria-current',S.step===i)}
   /* list */
   const L=$('list');
   L.innerHTML=S.items.length?S.items.map((it,i)=>{const net=Math.round(it.p*it.q*(1-it.d/100));
-    return `<div class="it${S.sel===i?' sel':''}" data-i="${i}"><span>${it.q>1?it.q+' × ':''}${fm(it.p)}${it.d?`<em>−${String(it.d).replace('.',',')}%</em>`:''}</span><b class="n">${fm(net)}</b><button data-del="${i}" aria-label="Remove">×</button></div>`}).join('')+
-    `<div class="it all${S.sel==='all'?' sel':''}" data-i="all"><span>Whole sale${S.cartD?`<em>−${String(S.cartD).replace('.',',')}%</em>`:' discount'}</span><b class="n">${S.cartD?'−'+fm(t.cd):''}</b><span></span></div>`
-    :'<div class="empty">Type a price on the keypad and tap <b>Add</b>.<br>Tap an item, type a number and tap <b>%</b> to discount it.</div>';
+    return `<div class="it${S.sel===i?' sel':''}" data-i="${i}"><span>${it.q>1?it.q+' × ':''}${fm(it.p)}${it.d?`<em>−${String(it.d).replace('.',',')}%</em>`:''}</span><b class="n">${fm(net)}</b><button data-del="${i}" aria-label="${tr('remove')}">×</button></div>`}).join('')+
+    `<div class="it all${S.sel==='all'?' sel':''}" data-i="all"><span>${S.cartD?tr('whole')+`<em>−${String(S.cartD).replace('.',',')}%</em>`:tr('wholeNo')}</span><b class="n">${S.cartD?'−'+fm(t.cd):''}</b><span></span></div>`
+    :'<div class="empty">'+tr('empty')+'</div>';
   const sr=L.querySelector('.sel');if(sr&&S.sel!=='all')sr.scrollIntoView({block:'nearest'});
   const pct=S.buf&&!S.buf.includes('×');
-  $('dHint').textContent=S.buf.includes('×')?'Price × qty':'Price · or % for '+(S.sel==='all'?'whole sale':S.items[S.sel]?'selected item':'item');
+  $('dHint').textContent=tr(S.buf.includes('×')?'priceQty':S.sel==='all'?'pctAll':S.items[S.sel]?'pctSel':'pctItem');
   $('dBuf').innerHTML=S.buf?S.buf:'<span class="ph">0,00</span>';
   /* paid */
   mark($('bPaid'),S.paid,S.take.paid);
-  $('iPaid').innerHTML=paid?brk(S.paid):'Tap the notes and coins the customer gives you';
+  $('iPaid').innerHTML=paid?brk(S.paid):tr('paidHint');
   $('dBuf1').innerHTML=S.buf1||'<span class="ph">0</span>';
   /* change */
   const chR=SET.small&&ch>0?Math.ceil(ch/10)*10:ch;
   if(!S.outT)S.out={c:chR>0?greedy(chR):{}};
   const out=sum(S.out),diff=chR-out;
   mark($('bOut'),S.out,S.take.out);
-  $('gL').textContent=ch<0?'Customer still owes':'Give back';
-  $('gV').textContent=zl(Math.abs(chR));$('gL').textContent=ch<0?'Customer still owes':chR!==ch?'Give back (rounded up from '+fm(ch)+')':'Give back';$('gV').style.color=ch<0?'var(--red)':'';
-  $('st').innerHTML=ch<0?'':ch===0?'<span class="pos">Exact, no change</span>':diff===0?`<span class="pos">✓ ${brk(S.out).replace(/<\/?b>/g,'')}</span>`:diff>0?`<span class="neg">Still to give ${zl(diff)}</span>`:`<span class="neg">Too much by ${zl(-diff)}</span>`;
-  document.querySelectorAll('.tk').forEach(b=>{b.classList.toggle('act',S.take[b.dataset.b]);b.textContent=S.take[b.dataset.b]?'Taking back…':'− Take back'});
+  $('gV').textContent=zl(Math.abs(chR));$('gL').textContent=ch<0?tr('owes'):chR!==ch?tr('rounded',fm(ch)):tr('giveBack');$('gV').style.color=ch<0?'var(--red)':'';
+  $('st').innerHTML=ch<0?'':ch===0?'<span class="pos">'+tr('exactNo')+'</span>':diff===0?`<span class="pos">✓ ${brk(S.out).replace(/<\/?b>/g,'')}</span>`:diff>0?`<span class="neg">${tr('still',zl(diff))}</span>`:`<span class="neg">${tr('tooMuch',zl(-diff))}</span>`;
+  document.querySelectorAll('.tk').forEach(b=>{b.classList.toggle('act',S.take[b.dataset.b]);b.textContent=tr(S.take[b.dataset.b]?'takingBack':'takeBack')});
   $('done').disabled=!(t.total>0&&ch>=0);
   try{localStorage.setItem('kasa-pln2',JSON.stringify(S))}catch(e){}
 }
@@ -287,18 +302,26 @@ function applySet(){
   document.documentElement.classList.toggle('nosmall',SET.small);
   $('oDark').setAttribute('aria-checked',SET.dark);$('oSmall').setAttribute('aria-checked',SET.small);$('oVib').setAttribute('aria-checked',SET.vib);
   const today=new Date().toLocaleDateString('sv'),L=(SET.log||[]).filter(x=>x.day===today);
-  $('dayV').textContent=zl(L.reduce((s,x)=>s+x.total,0));$('dayN').textContent=L.length+(L.length===1?' sale':' sales');
-  $('dayR').textContent=arm?'Tap again':'Reset';$('dayR').classList.toggle('arm',arm);
+  $('dayV').textContent=zl(L.reduce((s,x)=>s+x.total,0));$('dayN').textContent=tr('sales',L.length);
+  $('dayR').textContent=tr(arm?'tapAgain':'reset');
+  if(document.documentElement.lang!==SET.lang){document.documentElement.lang=SET.lang;
+    document.querySelectorAll('[data-tx]').forEach(e=>e.textContent=tr(e.dataset.tx));
+    document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',tr(e.dataset.ia)));
+    kp($('kp0'),K0);kp($('kp1'),K1);}
+  $('lPl').setAttribute('aria-pressed',SET.lang==='pl');$('lEn').setAttribute('aria-pressed',SET.lang==='en');$('dayR').classList.toggle('arm',arm);
 }
 $('gear').addEventListener('click',()=>{applySet();$('sheet').hidden=false});
 $('close').addEventListener('click',()=>{$('sheet').hidden=true});
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('sheet').hidden=true});
 for(const [id,k] of [['oDark','dark'],['oSmall','small'],['oVib','vib']])$(id).addEventListener('click',()=>{SET[k]=!SET[k];saveSet();applySet();if(k==='small'){for(const b of['paid','out'])for(const d of[5,2,1])delete S[b].c[d];S.outT=false;render()}});
+document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{SET.lang=b.dataset.l;saveSet();applySet();render()}));
 $('dayR').addEventListener('click',()=>{
   if(!arm){arm=true;applySet();setTimeout(()=>{arm=false;applySet()},3000);return}
   const today=new Date().toLocaleDateString('sv');SET.log=(SET.log||[]).filter(x=>x.day!==today);arm=false;saveSet();applySet();
 });
-document.addEventListener('click',e=>{if(SET.vib&&e.target.closest('button')){try{window.AndroidApp?AndroidApp.vibrate(12):navigator.vibrate&&navigator.vibrate(12)}catch(_){}}},true);
+const buzz=()=>{try{window.AndroidApp?AndroidApp.vibrate(40):navigator.vibrate&&navigator.vibrate(40)}catch(_){}};
+document.addEventListener('click',e=>{if(SET.vib&&e.target.closest('button'))buzz()},true);
+$('oVib').addEventListener('click',()=>{if(SET.vib)buzz()});
 applySet();
 function start(d){
   let st=d&&d.items?d:null;

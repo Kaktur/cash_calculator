@@ -8,6 +8,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.os.VibratorManager;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -100,14 +101,21 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** Called from the page as window.AndroidApp. */
-    private class Bridge {
+    /** Called from the page as window.AndroidApp. Must be public for the WebView to expose it. */
+    public class Bridge {
         @JavascriptInterface
         @SuppressWarnings("deprecation")
         public void vibrate(int ms) {
-            Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
+            Vibrator v;
+            if (Build.VERSION.SDK_INT >= 31) {
+                VibratorManager vm = (VibratorManager) getSystemService(Context.VIBRATOR_MANAGER_SERVICE);
+                v = vm != null ? vm.getDefaultVibrator() : null;
+            } else {
+                v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
+            }
             if (v == null || !v.hasVibrator()) return;
-            v.vibrate(VibrationEffect.createOneShot(Math.max(1, ms), VibrationEffect.DEFAULT_AMPLITUDE));
+            // Very short buzzes (under ~30 ms) are not felt on many phones.
+            v.vibrate(VibrationEffect.createOneShot(Math.max(30, ms), VibrationEffect.DEFAULT_AMPLITUDE));
         }
 
         @JavascriptInterface
